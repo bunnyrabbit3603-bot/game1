@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090711">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>FEARLESS: ECLIPSE — Loading</title>
+<style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#08070d;color:#f7f3ff;overflow:hidden}body{display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:radial-gradient(circle at 50% 35%,#321e4f 0,transparent 42%),linear-gradient(145deg,#08070d,#05040a)}main{width:min(88vw,430px);text-align:center}.mark{width:82px;height:82px;margin:0 auto 24px;display:grid;place-items:center;border-radius:24px;border:1px solid #ffffff2e;background:linear-gradient(145deg,#ffffff18,#ffffff05),linear-gradient(145deg,#d66a8d,#7557cf);box-shadow:0 24px 70px #0009;font-weight:950;font-size:27px;letter-spacing:-.08em}.eyebrow{font-size:11px;letter-spacing:.18em;color:#f6d58b;font-weight:800}h1{margin:8px 0 8px;font-size:clamp(30px,9vw,46px);line-height:.94;letter-spacing:-.06em}p{margin:0;color:#b7adca;font-size:13px;line-height:1.6}.track{height:8px;margin:28px 0 12px;border-radius:999px;overflow:hidden;background:#ffffff12}.bar{width:18%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff7598,#a78bfa,#71e6ff);animation:load 1.4s ease-in-out infinite}.status{font-size:11px;color:#8f86a0}.error{display:none;margin-top:18px;padding:13px;border:1px solid #ff5d7260;border-radius:14px;background:#ff5d7212;color:#ffd5dc;font-size:12px;line-height:1.5}.error button{margin-top:10px;min-height:40px;padding:0 16px;border:0;border-radius:12px;background:#ffffff16;color:#fff;font-weight:800}@keyframes load{0%{transform:translateX(-110%);width:20%}55%{width:55%}100%{transform:translateX(500%);width:20%}}
+</style>
+</head>
+<body>
+<main>
+<div class="mark">FE</div><div class="eyebrow">iPHONE WEB EDITION</div><h1>FEARLESS<br>ECLIPSE</h1><p>카드 RPG를 불러오는 중입니다.</p><div class="track"><div class="bar"></div></div><div id="status" class="status">전투 데이터를 준비하고 있습니다…</div><div id="error" class="error">게임을 불러오지 못했습니다.<br>네트워크 연결을 확인한 뒤 다시 시도하십시오.<br><button onclick="location.reload()">다시 불러오기</button></div>
+</main>
+<script>
+(async()=>{const base='https://raw.githubusercontent.com/bunnyrabbit3603-bot/game1/main/';const status=document.getElementById('status');try{const urls=[base+'payload/game-0.b64',base+'payload/game-1.b64'];const texts=await Promise.all(urls.map((u,i)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('payload '+i);status.textContent=`게임 데이터 ${i+1}/2 수신 완료`;return r.text()})));const raw=atob(texts.join('').replace(/\s/g,''));const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));let html;if('DecompressionStream'in window){const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));html=await new Response(stream).text()}else{status.textContent='호환 모듈을 불러오는 중…';const code=await fetch(base+'pako_inflate.min.js',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('compat');return r.text()});(0,eval)(code);html=window.pako.ungzip(bytes,{to:'string'})}status.textContent='게임을 시작합니다…';document.open();document.write(html);document.close()}catch(e){console.error(e);document.querySelector('.track').style.display='none';status.style.display='none';document.getElementById('error').style.display='block'}})();
+</script>
+</body>
+</html>
